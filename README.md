@@ -29,4 +29,4 @@ Clone in stile retrò del classico *Campo Minato* presente in **Windows 95**, sv
 ## Come avviarlo
 
 1. Clona o scarica il repository sul tuo computer.
-2. Apri `index.html` nel browser (oppure avvialo tramite un server locale come *Live Server* in VS Code).
+2. Apri `index.html` nel browser (oppure avvialo tramite un server locale come *Live Server* in Visual Studio Code).
