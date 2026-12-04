@@ -1,0 +1,118 @@
+<!-- Classico videogioco il cui scopo è ripulire un campo minato senza far esplodere le mine -->
+<!--
+ __  __ 
+|  \/  |
+| \  / |   ____   _  _  ___    ___
+| |\/| |  / _  | | |// / __|  / _ \
+| |  | | ( (_| | |  / ( (__  ( (_) )
+|_|  |_|  \____| |_|   \___|  \___/
+
+-->
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campo Minato</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="settings-container">
+        <h2>Campo Minato</h2>
+
+        <div class="menubar">
+            <div class="dropdown">
+                <button id="btn-partita" class="dropdown-btn">Partita</button>
+                <div id="dropdown-partita" class="dropdown-content">
+                    <button class="dropdown-item" data-action="new-game">
+                        <span class="checkmark"></span>Nuova partita
+                    </button>
+                    <div class="menu-divider"></div>
+                    <button class="dropdown-item active" data-type="difficulty" data-value="easy">
+                        <span class="checkmark"></i></span>Principiante
+                    </button>
+                    <button class="dropdown-item" data-type="difficulty" data-value="medium">
+                        <span class="checkmark"></span>Intermedio
+                    </button>
+                    <button class="dropdown-item" data-type="difficulty" data-value="expert">
+                        <span class="checkmark"></span>Esperto
+                    </button>
+                    <button class="dropdown-item" data-type="difficulty" data-value="custom">
+                        <span class="checkmark"></span>Personalizzato
+                    </button>
+                    <div class="menu-divider"></div>
+                    <button class="dropdown-item active" data-type="setting" data-value="question-mark">
+                        <span class="checkmark"></span>Punti interrogativi (?)
+                    </button>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <button id="btn-modalità" class="dropdown-btn">Modalità</button>
+                <div id="dropdown-modalità" class="dropdown-content">
+                    <button class="dropdown-item active" data-type="mode" data-value="logic">
+                        <span class="checkmark"></span>Pura logica
+                    </button>
+                    <button class="dropdown-item" data-type="mode" data-value="random">
+                        <span class="checkmark"></span>Casuale
+                    </button>
+                    <button class="dropdown-item" data-type="mode" data-value="safe">
+                        <span class="checkmark"></span>Partenza sicura
+                    </button>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <button id="btn-aiuto" class="dropdown-btn">Aiuto</button>
+                <div id="dropdown-aiuto" class="dropdown-content">
+                    <button class="dropdown-item" data-action="about">Informazioni su Campo Minato...</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="custom-panel" class="custom-panel hidden">
+        <label>Larghezza:<input type="number" id="custom-cols" value="30" min="8" max="30"></label>
+        <label>Altezza:<input type="number" id="custom-rows" value="16" min="8" max="24"></label>
+        <label>Mine:<input type="number" id="custom-mines" value="120" min="10" max="667"></label>
+        <button id="custom-update-btn" class="custom-btn">Aggiorna</button>
+    </div>
+
+    <div id="about-modal" class="modal hidden">
+        <div class="modal-window">
+            <div class="modal-titlebar">
+                <span>Informazioni su Campo Minato</span>
+                <button id="modal-close-x" class="modal-close-btn" title="Chiudi"><i class="fas fa-close"></i></button>
+            </div>
+            <div class="modal-body">
+                <h2>Campo Minato</h2>
+                <p>Versione 1.0.0</p>
+                <p>&copy; 2026 PyMarkCoder03. Tutti i diritti riservati.</p>
+                <p>Sviluppato con HTML, CSS e JavaScript.</p>
+                <p>Autore: dott. Marco Mazzo</p>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-ok-btn" class="custom-btn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <div class="header">
+            <div id="mine-count"></div>
+            <button id="reset-btn" class="face-btn" title="Nuova partita"></button>
+            <div id="timer"></div>
+        </div>
+
+        <div id="grid" class="grid"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
