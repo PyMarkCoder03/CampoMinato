@@ -1,4 +1,4 @@
-# CampoMinato
+# Campo Minato
 
 Clone in stile retrò del classico *Campo Minato* presente in **Windows 95**, sviluppato in **HTML, CSS e JavaScript** senza l'ausilio di framework esterni.
 
