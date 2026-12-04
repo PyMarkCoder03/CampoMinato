@@ -1,5 +1,3 @@
-const STORAGE_KEY = 'campo_minato_settings_v1';
-
 const grid = document.getElementById('grid');
 const resetBtn = document.getElementById('reset-btn');
 const mineDisplay = document.getElementById('mine-count');
@@ -39,7 +37,7 @@ const difficulties = {
 
 function loadSettings() {
     try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem('user-settings');
         if (!raw) return;
         const saved = JSON.parse(raw);
 
@@ -66,7 +64,7 @@ function loadSettings() {
 
 function saveSettings() {
     try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        localStorage.setItem('user-settings', JSON.stringify({
             difficulty: currentDifficulty,
             mode: currentMode,
             questionMarkEnabled,
