@@ -22,8 +22,9 @@ Clone in stile retrò del classico *Campo Minato* presente in **Windows 95**, sv
 
 ## Icone e dipendenze
 
-- **SVG locali:** immagini di gioco presenti nella cartella `images/`.
+- **SVG personalizzati:** immagini di gioco presenti nella cartella `images/`.
 - **Font Awesome:** utilizzato per il segno di spunta nelle opzioni dei menu e per la croce di chiusura della finestra modale.
+- **Digital Counter 7:** font importato da [CDNFonts](https://fonts.cdnfonts.com/css/digital-counter-7), utilizzato per i numeri del conteggio mine e del cronometro.
 
 ## Come avviarlo
 
