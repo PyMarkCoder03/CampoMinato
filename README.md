@@ -1,2 +1,31 @@
 # CampoMinato
-Un semplice videogioco retrò il cui scopo è ripulire un campo minato senza far esplodere le mine in esso contenute.
+
+Clone in stile retrò del classico *Campo Minato* presente in **Windows 95**, sviluppato in **HTML, CSS e JavaScript** senza l'ausilio di framework esterni.
+
+## Caratteristiche principali
+
+- **Estetica retrò Windows 95:** bordi 3D in rilievo/incassati, palette gestita tramite variabili CSS in `:root`, barra dei menu personalizzata (con apertura automatica al passaggio del mouse quando un menu è già aperto) e finestra modale **Informazioni sul gioco...**.
+- **Tre modalità di generazione:**
+  - **Pura logica:** garantisce l'apertura iniziale su uno `0` e verifica tramite un *solver* che l'intero tabellone sia risolvibile per deduzione senza dover tirare a indovinare.
+  - **Partenza sicura:** protegge la prima apertura garantendo uno `0` iniziale, lasciando casuale il resto della mappa.
+  - **Casuale:** generazione puramente casuale, con possibilità che anche il primo clic colpisca una mina.
+- **Livelli e griglia personalizzata:** *Principiante*, *Intermedio*, *Esperto* e **Personalizzato** con pannello dedicato (fino a `50x50` celle e massimo `2000` mine, con validazione automatica dei limiti).
+- **Segno di domanda (`?`) opzionale:** attivabile o disattivabile dal menu *Partita*; quando attivo, il clic destro segue il ciclo **vuota → bandierina → `?` → vuota** (e viene pulito automaticamente se la cella viene rivelata).
+- **Persistenza delle impostazioni:** salva in `localStorage` difficoltà, modalità, opzione del punto interrogativo e configurazione personalizzata, annullando l'eventuale partita in corso al ricaricamento della pagina.
+
+## Struttura del progetto
+
+- `index.html` — Struttura dell'interfaccia, barra dei menu, pannello personalizzato, griglia e finestra modale.
+- `style.css` — Variabili `:root`, stile retrò 3D, menu a tendina, pannello personalizzato e modale.
+- `script.js` — Logica di gioco, generazione mine e *solver*, gestione menu/modale e salvataggio in `localStorage`.
+- `images/` — Risorse grafiche SVG locali (es. faccine, bandierina, mine, punto interrogativo, favicon).
+
+## Icone e dipendenze
+
+- **SVG locali:** immagini di gioco presenti nella cartella `images/`.
+- **Font Awesome:** utilizzato per il segno di spunta nelle opzioni dei menu e per la croce di chiusura della finestra modale.
+
+## Come avviarlo
+
+1. Clona o scarica il repository sul tuo computer.
+2. Apri `index.html` nel browser (oppure avvialo tramite un server locale come *Live Server* in VS Code).
