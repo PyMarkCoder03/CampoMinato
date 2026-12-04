@@ -5,7 +5,7 @@ Clone in stile retrò del classico *Campo Minato* presente in **Windows 95**, sv
 ## Caratteristiche principali
 
 - **Estetica retrò Windows 95:** bordi 3D in rilievo/incassati, palette gestita tramite variabili CSS in `:root`, barra dei menu personalizzata (con apertura automatica al passaggio del mouse quando un menu è già aperto) e finestra modale **Informazioni su Campo Minato**.
-- **Tre modalità di generazione:**
+- **Tre modalità di generazione della griglia:**
   - **Pura logica:** garantisce l'apertura iniziale su uno `0` e verifica tramite un *solver* che l'intero tabellone sia risolvibile per deduzione senza dover tirare a indovinare.
   - **Casuale:** generazione puramente casuale, con possibilità che anche il primo clic colpisca una mina.
   - **Partenza sicura:** protegge la prima apertura garantendo uno `0` iniziale, lasciando casuale il resto della mappa.
