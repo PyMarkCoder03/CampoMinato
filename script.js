@@ -1,23 +1,25 @@
+// Riferimenti agli elementi principali dell'interfaccia e della griglia
 const grid = document.getElementById('grid');
 const resetBtn = document.getElementById('reset-btn');
 const mineDisplay = document.getElementById('mine-count');
 const timerDisplay = document.getElementById('timer');
 
+// Riferimenti al pannello per la configurazione personalizzata
 const customPanel = document.getElementById('custom-panel');
 const customRowsInput = document.getElementById('custom-rows');
 const customColsInput = document.getElementById('custom-cols');
 const customMinesInput = document.getElementById('custom-mines');
 const customUpdateBtn = document.getElementById('custom-update-btn');
 
+// Riferimenti alla finestra modale "Informazioni"
 const aboutModal = document.getElementById('about-modal');
 const modalOkBtn = document.getElementById('modal-ok-btn');
 const modalCloseX = document.getElementById('modal-close-x');
 
-// Stato delle opzioni attive
+// Stato delle impostazioni e della partita
 let currentDifficulty = 'easy';
 let currentMode = 'logic';
 let questionMarkEnabled = true;
-
 let config = { rows: 9, cols: 9, mines: 10 };
 let customConfig = { rows: 16, cols: 30, mines: 120 };
 let cells = [];
@@ -28,13 +30,14 @@ let timerInterval = null;
 let timeElapsed = 0;
 let isMouseDown = false;
 
-// Impostazioni difficoltà
+// Preset di difficoltà predefiniti
 const difficulties = {
     easy: { rows: 9, cols: 9, mines: 10 },
     medium: { rows: 16, cols: 16, mines: 40 },
     expert: { rows: 16, cols: 30, mines: 99 }
 };
 
+// Carica le impostazioni salvate in localStorage applicando i limiti consentiti
 function loadSettings() {
     try {
         const raw = localStorage.getItem('user-settings');
@@ -62,6 +65,7 @@ function loadSettings() {
     }
 }
 
+// Salva le impostazioni correnti in localStorage
 function saveSettings() {
     try {
         localStorage.setItem('user-settings', JSON.stringify({
@@ -75,6 +79,7 @@ function saveSettings() {
     }
 }
 
+// Allinea spunte dei menu e campi del pannello personalizzato allo stato attivo
 function syncMenuUI() {
     // Sincronizza spunta difficoltà
     document.querySelectorAll('.dropdown-item[data-type="difficulty"]').forEach(btn => {
@@ -103,6 +108,7 @@ function syncMenuUI() {
     customMinesInput.value = customConfig.mines;
 }
 
+// Inizializza o azzera una nuova partita e ricostruisce la griglia
 function initGame() {
     if (currentDifficulty === 'custom') {
         config = { ...customConfig };
@@ -127,8 +133,9 @@ function initGame() {
     cells = [];
     gameOver = false;
     firstClick = true;
-    resetBtn.innerHTML = '<img src="images/happy.svg">';
+    resetBtn.innerHTML = '<img src="images/happy-face.svg">';
 
+    // Crea le celle e associa i gestori di interazione col mouse
     for (let i = 0; i < config.rows * config.cols; i++) {
         const el = document.createElement('div');
         el.classList.add('cell');
@@ -139,7 +146,7 @@ function initGame() {
 
             if (!cells[i].revealed && !cells[i].flagged) {
                 isMouseDown = true;
-                resetBtn.innerHTML = '<img src="images/surprised.svg">';
+                resetBtn.innerHTML = '<img src="images/surprised-face.svg">';
                 el.classList.add('active');
             } else {
                 isMouseDown = true;
@@ -150,9 +157,9 @@ function initGame() {
             if (isMouseDown && !gameOver) {
                 if (!cells[i].revealed && !cells[i].flagged) {
                     el.classList.add('active');
-                    resetBtn.innerHTML = '<img src="images/surprised.svg">';
+                    resetBtn.innerHTML = '<img src="images/surprised-face.svg">';
                 } else {
-                    resetBtn.innerHTML = '<img src="images/happy.svg">';
+                    resetBtn.innerHTML = '<img src="images/happy-face.svg">';
                 }
             }
         });
@@ -166,7 +173,7 @@ function initGame() {
                 isMouseDown = false;
                 el.classList.remove('active');
                 handleClick(i);
-                if (!gameOver) resetBtn.innerHTML = '<img src="images/happy.svg">';
+                if (!gameOver) resetBtn.innerHTML = '<img src="images/happy-face.svg">';
             }
         });
 
@@ -180,7 +187,7 @@ function initGame() {
     }
 }
 
-// Evento per il tasto "Aggiorna" nel pannello personalizzato
+// Valida e applica le dimensioni e il numero di mine personalizzati
 customUpdateBtn.addEventListener('click', () => {
     let cols = parseInt(customColsInput.value) || 9;
     let rows = parseInt(customRowsInput.value) || 9;
@@ -190,7 +197,7 @@ customUpdateBtn.addEventListener('click', () => {
     cols = Math.min(Math.max(cols, 8), 30);
     rows = Math.min(Math.max(rows, 8), 24);
 
-    // Vincoli mine (max 667 o spazio massimo utile)
+    // Vincoli mine (max 667 o spazio massimo utile, min 10)
     const maxMinesPossible = Math.min(667, (cols * rows) - 9);
     mines = Math.min(Math.max(mines, 10), maxMinesPossible);
 
@@ -204,15 +211,16 @@ customUpdateBtn.addEventListener('click', () => {
     initGame();
 });
 
-// Resetta lo smile se il clic viene rilasciato fuori dalla griglia
+// Ripristina lo stato visivo se il pulsante del mouse viene rilasciato fuori dalla griglia
 window.addEventListener('mouseup', () => {
     if (isMouseDown) {
         isMouseDown = false;
-        if (!gameOver) resetBtn.innerHTML = '<img src="images/happy.svg">';
+        if (!gameOver) resetBtn.innerHTML = '<img src="images/happy-face.svg">';
         cells.forEach(c => c.element.classList.remove('active'));
     }
 });
 
+// Gestisce l'apertura di una cella e l'avvio del timer al primo clic
 function handleClick(i) {
     if (gameOver || cells[i].flagged || cells[i].revealed) return;
 
@@ -230,6 +238,7 @@ function handleClick(i) {
     }
 }
 
+// Posiziona le mine in base alla modalità attiva e verifica la risolvibilità in "Pura logica"
 function placeMines(excludeIndex) {
     let validGrid = false;
     let attempts = 0;
@@ -238,6 +247,7 @@ function placeMines(excludeIndex) {
     while (!validGrid && attempts < maxAttempts) {
         attempts++;
 
+        // Azzera le mine precedenti prima di un nuovo tentativo
         cells.forEach(c => {
             c.mine = false;
             c.neighbors = 0;
@@ -272,9 +282,11 @@ function placeMines(excludeIndex) {
     }
 }
 
+// Simula la risoluzione deduttiva per verificare che il tabellone non richieda tentativi a caso
 function isBoardSolvable(startIndex) {
     let knownState = new Array(cells.length).fill(0);
 
+    // Simula l'apertura ricorsiva delle celle vuote adiacenti
     function simulateReveal(idx) {
         if (knownState[idx] !== 0) return;
         knownState[idx] = 1;
@@ -307,6 +319,7 @@ function isBoardSolvable(startIndex) {
 
                 const remainingMines = cells[i].neighbors - flaggedCount;
 
+                // Tutte le celle nascoste attorno al numero sono mine
                 if (remainingMines > 0 && hiddenCount === remainingMines) {
                     hiddenIndices.forEach(nIdx => {
                         knownState[nIdx] = 2;
@@ -314,6 +327,7 @@ function isBoardSolvable(startIndex) {
                     progress = true;
                 }
 
+                // Tutte le mine attorno al numero sono già state individuate: le altre celle sono sicure
                 if (remainingMines === 0 && hiddenCount > 0) {
                     hiddenIndices.forEach(nIdx => {
                         simulateReveal(nIdx);
@@ -327,6 +341,7 @@ function isBoardSolvable(startIndex) {
     return cells.every((cell, idx) => cell.mine || knownState[idx] === 1);
 }
 
+// Restituisce gli indici delle celle adiacenti valide
 function getNeighbors(index) {
     const r = Math.floor(index / config.cols), c = index % config.cols;
     let neighbors = [];
@@ -342,12 +357,14 @@ function getNeighbors(index) {
     return neighbors;
 }
 
+// Verifica se due celle coincidono o sono adiacenti (inclusa la diagonale)
 function isNeighbor(idx1, idx2) {
     const r1 = Math.floor(idx1 / config.cols), c1 = idx1 % config.cols;
     const r2 = Math.floor(idx2 / config.cols), c2 = idx2 % config.cols;
     return Math.abs(r1 - r2) <= 1 && Math.abs(c1 - c2) <= 1;
 }
 
+// Calcola il numero di mine adiacenti per ciascuna cella non minata
 function calculateNeighbors() {
     cells.forEach((cell, i) => {
         if (cell.mine) return;
@@ -357,6 +374,7 @@ function calculateNeighbors() {
     });
 }
 
+// Rivela una cella e propaga l'apertura se non ha mine vicine
 function revealCell(i) {
     if (cells[i].revealed || cells[i].flagged) return;
 
@@ -373,6 +391,7 @@ function revealCell(i) {
     }
 }
 
+// Cicla tra vuota, bandierina e punto interrogativo (se abilitato) al clic destro
 function toggleFlag(i) {
     if (gameOver || cells[i].revealed) return;
 
@@ -389,7 +408,7 @@ function toggleFlag(i) {
         
         if (questionMarkEnabled) {
             cells[i].question = true;
-            cells[i].element.innerHTML = '<img src="images/question.svg">';
+            cells[i].element.innerHTML = '<img src="images/question-mark.svg">';
         } else {
             cells[i].question = false;
             cells[i].element.innerHTML = '';
@@ -404,10 +423,12 @@ function toggleFlag(i) {
     updateMineDisplay();
 }
 
+// Aggiorna il contatore delle mine rimanenti a tre cifre
 function updateMineDisplay() {
     mineDisplay.textContent = (config.mines - minesFlagged).toString().padStart(3, '0');
 }
 
+// Avvia il cronometro di gioco a intervalli di un secondo
 function startTimer() {
     if (timerInterval) return;
     timerInterval = setInterval(() => {
@@ -416,14 +437,16 @@ function startTimer() {
     }, 1000);
 }
 
+// Controlla se tutte le celle senza mina sono state scoperte
 function checkWin() {
     return cells.every(cell => cell.mine || cell.revealed);
 }
 
+// Conclude la partita, ferma il timer e mostra mine o marcature errate
 function endGame(win, clickedIndex = null) {
     gameOver = true;
     clearInterval(timerInterval);
-    resetBtn.innerHTML = win ? '<img src="images/cool.svg">' : '<img src="images/sad.svg">';
+    resetBtn.innerHTML = win ? '<img src="images/cool-face.svg">' : '<img src="images/dead-face.svg">';
 
     if (win) {
         minesFlagged = config.mines;
@@ -452,10 +475,11 @@ function endGame(win, clickedIndex = null) {
     });
 }
 
-// --- GESTIONE DROPDOWN MENU CUSTOM ---
+// --- GESTIONE DROPDOWN MENU ---
 let isMenuOpen = false;
 
 document.querySelectorAll('.dropdown-btn').forEach(btn => {
+    // Apre o chiude il menu al clic
     btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const parent = btn.parentElement;
@@ -469,6 +493,7 @@ document.querySelectorAll('.dropdown-btn').forEach(btn => {
         }
     });
 
+    // Passa a un altro menu al passaggio del mouse se un menu è già aperto
     btn.addEventListener('mouseenter', () => {
         if (isMenuOpen) {
             closeAllMenus();
@@ -490,16 +515,18 @@ function closeAboutModal() {
 modalOkBtn.addEventListener('click', closeAboutModal);
 modalCloseX.addEventListener('click', closeAboutModal);
 
+// Chiude tutti i menu aperti
 function closeAllMenus() {
     document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('open'));
     isMenuOpen = false;
 }
 
+// Chiude i menu quando si fa clic fuori dalla barra
 window.addEventListener('click', () => {
     closeAllMenus();
 });
 
-// Gestione del blocco che gestisce i clic sugli elementi del menu
+// Gestisce la selezione delle voci all'interno dei menu a tendina
 document.querySelectorAll('.dropdown-item').forEach(item => {
     item.addEventListener('click', () => {
         const action = item.getAttribute('data-action');
@@ -537,6 +564,7 @@ document.querySelectorAll('.dropdown-item').forEach(item => {
             currentMode = value;
         }
 
+        // Aggiorna la spunta solo tra le opzioni dello stesso tipo nel menu corrente
         const parentDropdown = item.closest('.dropdown-content');
         parentDropdown.querySelectorAll(`.dropdown-item[data-type="${type}"]`).forEach(btn => {
             btn.classList.remove('active');
@@ -551,6 +579,7 @@ document.querySelectorAll('.dropdown-item').forEach(item => {
     });
 });
 
+// Avvio iniziale con ripristino delle preferenze salvate
 resetBtn.addEventListener('click', initGame);
 loadSettings();
 syncMenuUI();
