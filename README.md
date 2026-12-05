@@ -2,7 +2,13 @@
 
 Clone del classico videogioco *Campo Minato* presente in varie versioni di **Windows**, sviluppato in **HTML, CSS e JavaScript** senza l'ausilio di framework esterni.
 
-![Descrizione dell'immagine](screenshot.png)
+![Livello Principiante](screenshots/easy-level.png)
+
+![Livello Intermedio](screenshots/medium-level.png)
+
+![Livello Esperto](screenshots/expert-level.png)
+
+![Livello Personalizzato](screenshots/custom-level.png)
 
 ## Caratteristiche principali
 
